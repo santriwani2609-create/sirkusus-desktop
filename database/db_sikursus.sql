@@ -50,6 +50,7 @@ CREATE TABLE users (
     username      VARCHAR(50)  NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     role          ENUM('ADMIN','OPERATOR') NOT NULL DEFAULT 'OPERATOR',
+<<<<<<< HEAD
     aktif         BOOLEAN NOT NULL DEFAULT TRUE,
     -- UAS I: profil user
     nama_lengkap  VARCHAR(100) NULL,
@@ -61,6 +62,14 @@ CREATE TABLE users (
 INSERT INTO users (username, password_hash, role, aktif, nama_lengkap, email, no_hp) VALUES
 ('admin',    '120000:3bDVDqt2KlJDY+Fpb2LSyQ==:c0U40qcFWeWieA/8I7JJNJyscPHwf0NAu+TMW42/O70=', 'ADMIN',    1, 'Administrator', 'admin@gmail.com',    '08111111111'),
 ('operator', '120000:yVTb1nclzLrcoQyAYy4aVw==:p3K0VohYo7wRhSStaF1txhruBdYFmm2RX9gdvhHcHgY=', 'OPERATOR', 1, 'Operator',      'operator@gmail.com', '08123456789');
+=======
+    aktif         BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO users (username, password_hash, role, aktif) VALUES
+('admin',    '120000:3bDVDqt2KlJDY+Fpb2LSyQ==:c0U40qcFWeWieA/8I7JJNJyscPHwf0NAu+TMW42/O70=', 'ADMIN',    1),
+('operator', '120000:yVTb1nclzLrcoQyAYy4aVw==:p3K0VohYo7wRhSStaF1txhruBdYFmm2RX9gdvhHcHgY=', 'OPERATOR', 1);
+>>>>>>> c94574df5765a9155158b73f0efc9ada64442f6b
 
 -- ============================================================
 -- PERTEMUAN 13 - tabel relasional untuk laporan

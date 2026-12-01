@@ -69,7 +69,6 @@ public class DashboardFrame extends JFrame {
 
     public DashboardFrame() {
         setTitle("Dashboard - SIKURSUS Desktop");
-        // Dashboard = jendela utama, jadi X boleh menutup aplikasi
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(KREM_LATAR);
         setLayout(new BorderLayout());
@@ -157,7 +156,6 @@ public class DashboardFrame extends JFrame {
         lblSelamat.setForeground(TEKS_GELAP);
         area.add(lblSelamat, BorderLayout.CENTER);
         area.setComponentPopupMenu(popupDashboard);
-        // label menutupi panel, jadi popup juga dipasang di label
         lblSelamat.setComponentPopupMenu(popupDashboard);
 
         add(header, BorderLayout.NORTH);
@@ -174,7 +172,6 @@ public class DashboardFrame extends JFrame {
         miPembayaran.addActionListener(e -> info(
                 "Modul Pembayaran sedang dikembangkan pada tahap project berikutnya."));
         miLaporanPeserta.addActionListener(e -> report.ReportService.tampilkanLaporanPeserta());
-        // laporan per pendaftaran: pilih baris di form Pendaftaran lalu klik "Cetak Terpilih"
         miLaporanPendaftaran.addActionListener(e -> WindowManager.open(FormPendaftaran.class, FormPendaftaran::new));
         miLaporanPembayaran.addActionListener(e -> WindowManager.open(FormLaporanPembayaran.class, FormLaporanPembayaran::new));
 
