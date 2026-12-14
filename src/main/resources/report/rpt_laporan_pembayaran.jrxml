@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rpt_laporan_pembayaran" pageWidth="595" pageHeight="842"
+              columnWidth="535" leftMargin="30" rightMargin="30"
+              topMargin="30" bottomMargin="30">
+
+    <!-- Laporan pembayaran pada rentang tanggal. "Cetak Semua" memakai rentang selebar-lebarnya. -->
+    <parameter name="P_TANGGAL_AWAL" class="java.sql.Date">
+        <defaultValueExpression><![CDATA[java.sql.Date.valueOf("1970-01-01")]]></defaultValueExpression>
+    </parameter>
+    <parameter name="P_TANGGAL_AKHIR" class="java.sql.Date">
+        <defaultValueExpression><![CDATA[java.sql.Date.valueOf("2999-12-31")]]></defaultValueExpression>
+    </parameter>
+    <parameter name="P_PERIODE" class="java.lang.String">
+        <defaultValueExpression><![CDATA["Semua data pembayaran"]]></defaultValueExpression>
+    </parameter>
+
+    <queryString>
+        <![CDATA[SELECT
+    pb.id_pembayaran,
+    pb.tanggal_bayar,
+    pb.nominal,
+    pb.metode,
+    pb.status AS status_pembayaran,
+    ps.nama AS nama_peserta,
+    kls.nama_kelas
+FROM pembayaran pb
+INNER JOIN pendaftaran pd ON pb.id_pendaftaran = pd.id_pendaftaran
+INNER JOIN peserta ps ON pd.id_peserta = ps.id_peserta
+INNER JOIN kelas kls ON pd.id_kelas = kls.id_kelas
+WHERE pb.tanggal_bayar BETWEEN $P{P_TANGGAL_AWAL} AND $P{P_TANGGAL_AKHIR}
+ORDER BY pb.tanggal_bayar, pb.id_pembayaran]]>
+    </queryString>
+
+    <field name="id_pembayaran" class="java.lang.Integer"/>
+    <field name="tanggal_bayar" class="java.sql.Date"/>
+    <field name="nominal" class="java.math.BigDecimal"/>
+    <field name="metode" class="java.lang.String"/>
+    <field name="status_pembayaran" class="java.lang.String"/>
+    <field name="nama_peserta" class="java.lang.String"/>
+    <field name="nama_kelas" class="java.lang.String"/>
+
+    <variable name="TOTAL_NOMINAL" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{nominal}]]></variableExpression>
+    </variable>
+
+    <title>
+        <band height="76">
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="0" y="0" width="535" height="36"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN PEMBAYARAN]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="40" width="535" height="18"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="11"/>
+                </textElement>
+                <text><![CDATA[SIKURSUS Desktop]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="56" width="535" height="18"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{P_PERIODE}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24">
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="0" y="0" width="35" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[No]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="35" y="0" width="70" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Tanggal]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="105" y="0" width="150" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Peserta]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="255" y="0" width="70" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Kelas]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="325" y="0" width="70" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Metode]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="395" y="0" width="60" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+            <staticText>
+                <reportElement forecolor="#FFFFFF" mode="Opaque" backcolor="#0C5EFF" x="455" y="0" width="80" height="24"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nominal]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="35" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[String.valueOf($V{REPORT_COUNT})]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="35" y="0" width="70" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.text.SimpleDateFormat("dd-MM-yyyy").format($F{tanggal_bayar})]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="105" y="0" width="150" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nama_peserta}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="255" y="0" width="70" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nama_kelas}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="325" y="0" width="70" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{metode}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="395" y="0" width="60" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{status_pembayaran}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="455" y="0" width="80" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Rp " + new java.text.DecimalFormat("#,##0").format($F{nominal}).replace(',', '.')]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="24">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="4" width="267" height="16"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="268" y="4" width="267" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="34">
+            <staticText>
+                <reportElement x="0" y="8" width="455" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="11" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total Pembayaran]]></text>
+            </staticText>
+            <textField isBlankWhenNull="true">
+                <reportElement x="455" y="8" width="80" height="22"/>
+                <box leftPadding="4" rightPadding="4"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Rp " + new java.text.DecimalFormat("#,##0").format($V{TOTAL_NOMINAL}).replace(',', '.')]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>
